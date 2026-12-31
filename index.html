@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>365 Days, One Love | 2027</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --gold: #e5c47b;
+    --cream: #fff3dc;
+    --dark: #080d1b;
+    --card: rgba(255,255,255,.06);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+    radial-gradient(circle at 15% 20%, #26365c 0, transparent 35%),
+    radial-gradient(circle at 85% 80%, #39274b 0, transparent 35%);
+    z-index: -2;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background-image:
+    radial-gradient(2px 2px at 20% 30%, white 50%, transparent),
+    radial-gradient(1px 1px at 70% 20%, white 50%, transparent),
+    radial-gradient(2px 2px at 80% 70%, white 50%, transparent),
+    radial-gradient(1px 1px at 40% 80%, white 50%, transparent),
+    radial-gradient(2px 2px at 10% 90%, white 50%, transparent);
+    background-size: 250px 250px;
+    animation: stars 20s linear infinite;
+}
+
+@keyframes stars {
+    from { transform: translateY(0); }
+    to { transform: translateY(-250px); }
+}
+
+section {
+    padding: 90px 22px;
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.small-title {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 11px;
+    margin-bottom: 25px;
+}
+
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+}
+
+h1 {
+    font-size: clamp(55px, 12vw, 100px);
+    line-height: .95;
+    color: var(--gold);
+}
+
+.hero p {
+    margin-top: 25px;
+    color: #d6d1ca;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+button {
+    background: var(--gold);
+    color: #111827;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    margin-top: 35px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px #e5c47b44;
+}
+
+h2 {
+    font-size: clamp(38px, 8vw, 58px);
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.description {
+    color: #c6c3c0;
+    font-size: 13px;
+    line-height: 2;
+    max-width: 620px;
+    margin: auto;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid #e5c47b30;
+    border-radius: 18px;
+    padding: 28px;
+    margin-top: 22px;
+    text-align: left;
+    backdrop-filter: blur(10px);
+}
+
+.card h3 {
+    font-size: 28px;
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #d0cbd0;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.letter {
+    max-width: 650px;
+    margin: 30px auto 0;
+    padding: 35px 25px;
+    border: 1px solid #e5c47b55;
+    border-radius: 15px;
+    background: #ffffff08;
+    line-height: 2.1;
+    font-size: 14px;
+    color: #e6dfd5;
+    text-align: left;
+}
+
+.goal {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin: 18px 0;
+    color: #e9e1d6;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.goal input {
+    accent-color: var(--gold);
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    margin-top: 3px;
+    cursor: pointer;
+}
+
+.progress-box {
+    margin-top: 25px;
+    color: var(--gold);
+    font-size: 12px;
+}
+
+.progress {
+    height: 7px;
+    background: #ffffff20;
+    border-radius: 20px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: var(--gold);
+    transition: .4s;
+}
+
+.promise {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    color: var(--cream);
+    margin: 20px 0;
+    line-height: 1.5;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.time {
+    background: var(--card);
+    border: 1px solid #e5c47b55;
+    border-radius: 12px;
+    padding: 18px 14px;
+    min-width: 75px;
+}
+
+.time strong {
+    display: block;
+    color: var(--gold);
+    font-size: 25px;
+}
+
+.time span {
+    font-size: 10px;
+    color: #c7c0b5;
+}
+
+footer {
+    text-align: center;
+    padding: 55px 20px;
+    color: #aaa;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.heart {
+    color: #e9a4a4;
+}
+
+@media(max-width:600px) {
+    section {
+        padding: 75px 20px;
+    }
+
+    .card {
+        padding: 22px;
+    }
+
+    .letter {
+        padding: 25px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- COVER -->
+<section class="hero">
+    <div class="small-title">A NEW CHAPTER • 2027</div>
+
+    <h1>365 Days<br>One Love.</h1>
+
+    <p>OUR STORY • OUR DREAMS • OUR FUTURE</p>
+
+    <button onclick="document.getElementById('letter').scrollIntoView()">
+        Open Our Story ♡
+    </button>
+</section>
+
+<!-- LETTER -->
+<section id="letter">
+    <div class="small-title">A LETTER FOR YOU</div>
+    <h2>Dear My Love,</h2>
+
+    <div class="letter">
+        Hiii.. MyLovee🤍 Happyy New Year, 
+        I'm still in love with you, 
+        and I always will be.
+
+        <br><br>
+
+        Sayanggggkuuuu, tahun baru besok bukan cuma pergantian tahun.
+        bagiku, ini tentang awal hidup baru kita yang lebih serius.
+        Aku berharap kita bisa memperbaiki diri, 
+        dan membangun masa depan bersama.
+
+        <br><br>
+
+        Aku tidaaa tauu apa yang akan terjadi di tahun 2027.
+        Mungkin ada hari yang menyenangkan, mungkin juga ada hari
+        yang melelahkan bagi kita.
+        Aku berharap kita bisa terus bersama,
+        saling menguatkan apapun itu. Okayy sayang??
+
+        <br><br>
+
+        Tapi beberapa hal yang ingin aku usahakan:
+        Yaituuu, tetap berjalan bersama kamu, saling mendukung,
+        saling mengerti, dan tidak mudah menyerah dalam kondisi apapun sayang.
+        Aku memang bukan orang yang baik, tapi sisa hidupku akan aku buktikan
+        ke kamu kalau aku memang pantas ada di sampingmu sayangkuu.
+
+        <br><br>
+
+        Let's make 2027 a beautiful chapter of our story.
+
+        <br><br>
+
+        <span style="color:#e5c47b">
+        With all my love,<br>
+        Alzura ♡
+        </span>
+    </div>
+</section>
+
+<!-- DREAMS -->
+<section>
+    <div class="small-title">OUR DREAMS</div>
+    <h2>What We Build</h2>
+    <p class="description">
+        KITA AKAN SALING MENCINTAI, SETIAP DETIK, 
+        SETIAP MENIT, SETIAP JAM, SETIAP HARI, SETIAP BULAN, 
+        SETIAP TAHUN, dan SELAMANYA.
+    </p>
+
+    <div class="card">
+        <h3>♡ Love & Relationship</h3>
+        <p>
+            Sayangg, kita harus menjaga komunikasi, Saling menghargai,
+            Meluangkan waktu bersama, dan Menyelesaikan
+            masalah tanpa saling menyakiti,
+            serta Terbuka apapun itu.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>✦ Career & Growth</h3>
+        <p>
+            Kita harus saling mendukung impian satu sama lain,
+            aku akan bertanggung jawab dalam hal menafkahi
+            Doakan aku sayang agar selalu lancar rezeki, 
+            aku juga akan selalu berdoa buat kamu sayang.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>♧ Financial Goals</h3>
+        <p>
+            HARUS HARUS HARUS, lebih disiplin menabung, 
+            mengatur pengeluaran, mempersiapkan pernikahan, 
+            dan membangun keuangan masa depan.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>⌂ Our Future</h3>
+        <p>
+            Mempersiapkan kehidupan bersama,
+            membangun rumah yang hangat dengan cinta sayang.
+            Kita harus membuat rumah yang akan menjadi 
+            tempat pulang satu sama lain.
+        </p>
+    </div>
+</section>
+
+<!-- CHECKLIST -->
+<section>
+    <div class="small-title">OUR 2027 CHECKLIST</div>
+    <h2> Little by Little </h2>
+
+    <p class="description">
+        "Semoga keinginan kita semuanya tercapai"
+    </p>
+
+    <div class="card">
+        <div class="goal">
+            <input type="checkbox" class="task">
+            <label>Memiliki pekerjaan berpenghasilan 100jt perbulan</label>
+        </div>
+
+        <div class="goal">
+            <input type="checkbox" class="task">
+            <label>Hidup dengan damai dan bahagia</label>
+        </div>
+
+        <div class="goal">
+            <input type="checkbox" class="task">
+            <label>Melaksanakan pernikahan dengan lancar</label>
+        </div>
+
+        <div class="goal">
+            <input type="checkbox" class="task">
+            <label>Mengunjungi tempat baru bersama.</label>
+        </div>
+
+        <div class="goal">
+            <input type="checkbox" class="task">
+            <label>Memiliki rumah dan mobil impian kita.</label>
+        </div>
+
+        <div class="goal">
+            <input type="checkbox" class="task">
+            <label>Belajar menjadi pasangan yang lebih baik.</label>
+        </div>
+
+        <div class="goal">
+            <input type="checkbox" class="task">
+            <label>Mewujudkan satu impian besar bersama.</label>
+        </div>
+
+        <div class="progress-box">
+            <span id="progressText">0 dari 7 target tercapai</span>
+            <div class="progress">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROMISE -->
+<section>
+    <div class="small-title">MY PROMISE</div>
+    <h2>To You</h2>
+
+    <div class="promise">
+        "I cannot promise a perfect life,
+        but I promise to keep choosing
+        you through every season"
+        "I'll always do my best for you, 
+        and I'll never stop trying 
+        to make you happy🤍"
+    </div>
+
+    <p class="description">
+        Aku tau sayang, aku sangat banyak salah ke kamu,
+        tapi akan selalu ku ingat, aku akan membayar semuanya
+        dengan membuat kamu happy saat sama aku.
+        Aku mau kita saling menguatkan satu sama lain,
+        aku janii tidaa akan membuat kamu merasa ragu ke aku,
+        aku janji tidaa akan bikin kamu kecewa,
+        aku janji tidaa akan bikin kamu nangis,
+        aku janji dihatiku cuma ada kamu,
+        Tapi aku juga manusia biasa sayang,
+        kita harus saling mengingatkan, jangan dibiarkan apa yang salah.
+    </p>
+</section>
+
+<!-- COUNTDOWN -->
+<section>
+    <div class="small-title">UNTIL THE LAST DAY</div>
+    <h2>December 31, 2027</h2>
+
+    <p class="description">
+        Kedepannya kita akan selalu tersenyum setiap hari.
+        karena sudah banyak hal yang berhasil kita lalui,
+        ayoo kita ambil sisa yang baik, pelan-pelan lupakan yang buruk
+        I LOVE U MY LOVEE, WIFEYYY🤍🤍🤍
+    </p>
+
+    <div class="countdown">
+        <div class="time">
+            <strong id="days">000</strong>
+            <span>DAYS</span>
+        </div>
+
+        <div class="time">
+            <strong id="hours">00</strong>
+            <span>HOURS</span>
+        </div>
+
+        <div class="time">
+            <strong id="minutes">00</strong>
+            <span>MINUTES</span>
+        </div>
+
+        <div class="time">
+            <strong id="seconds">00</strong>
+            <span>SECONDS</span>
+        </div>
+    </div>
+</section>
+
+<!-- END -->
+<section>
+    <div class="small-title">ONE LAST THING</div>
+
+    <h2>To More Years<br>With You.</h2>
+
+    <p class="promise">
+        2027 is another chance<br>
+        to love you better. ♡
+    </p>
+
+    <p class="description">
+        Happy New Year, My Love.
+        <br>
+        Let's write another beautiful chapter together.
+    </p>
+</section>
+
+<footer>
+    MADE WITH <span class="heart">♥</span> FOR YOU
+    <br><br>
+    ALZURA • 2027
+</footer>
+
+<script>
+// CHECKLIST: tersimpan di browser yang digunakan
+const tasks = document.querySelectorAll('.task');
+
+tasks.forEach((task, index) => {
+    task.checked = localStorage.getItem('goal' + index) === 'true';
+
+    task.addEventListener('change', () => {
+        localStorage.setItem('goal' + index, task.checked);
+        updateProgress();
+    });
+});
+
+function updateProgress() {
+    const completed = [...tasks].filter(t => t.checked).length;
+    document.getElementById('progressText').textContent =
+        completed + ' dari ' + tasks.length + ' target tercapai';
+
+    document.getElementById('progressFill').style.width =
+        (completed / tasks.length * 100) + '%';
+}
+
+updateProgress();
+
+// COUNTDOWN
+function updateCountdown() {
+    const target = new Date('December 31, 2027 23:59:59').getTime();
+    const now = new Date().getTime();
+    const distance = target - now;
+
+    if (distance <= 0) return;
+
+    document.getElementById('days').textContent =
+        Math.floor(distance / (1000 * 60 * 60 * 24));
+
+    document.getElementById('hours').textContent =
+        Math.floor((distance / (1000 * 60 * 60)) % 24);
+
+    document.getElementById('minutes').textContent =
+        Math.floor((distance / (1000 * 60)) % 60);
+
+    document.getElementById('seconds').textContent =
+        Math.floor((distance / 1000) % 60);
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
